@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuthorRadar – Find authors who need your help selling books</title>
+<meta name="description" content="Browse author leads by genre with their books, sales, selling platforms and challenges. Start a 3-day free trial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">AuthorRadar</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#preview">Sample leads</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+  <div class="nav-actions" id="navActions">
+    <button class="btn ghost" data-open="login">Log in</button>
+    <button class="btn" data-open="signup">Start free trial</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Know which authors are ready for help, before anyone else does.</h1>
+      <p>AuthorRadar lists authors and their books, how many copies they have sold, where they sell, and what is holding them back. Pick the right authors and reach out with something useful.</p>
+      <div class="cta-row">
+        <button class="btn big" data-open="signup">Start 3-day free trial</button>
+        <a class="btn big ghost" href="#preview">See sample leads</a>
+      </div>
+      <p class="small">No card needed. 5 leads are fully visible during your trial.</p>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="lead-mini"><b>Amara Okafor</b><span class="tag new">New author</span>
+        <p>"Lagos Nights" · 420 copies · Amazon KDP</p><p class="ch">Challenge: getting reviews</p></div>
+      <div class="lead-mini shift"><b>Daniel Reyes</b><span class="tag">Established</span>
+        <p>"The Quiet Orchard" · 6,800 copies · Own website</p><p class="ch">Challenge: paid ads cost too much</p></div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Create an account</h3><p>Sign up in a minute. Your 3-day trial starts right away.</p></li>
+      <li><h3>Pick a category</h3><p>Browse by genre, selling platform or author type.</p></li>
+      <li><h3>See full details</h3><p>Pro members see every author's email, sales and challenges.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" id="preview">
+    <h2>Sample leads</h2>
+    <p class="lead-in">Contact details stay hidden until you sign up.</p>
+    <div class="grid" id="previewGrid"></div>
+  </section>
+
+  <section class="band" id="pricing">
+    <h2>Simple pricing</h2>
+    <div class="plans">
+      <article class="plan">
+        <h3>Free trial</h3>
+        <p class="price">$0 <small>for 3 days</small></p>
+        <ul><li>5 leads fully visible</li><li>All other leads blurred</li><li>No card needed</li></ul>
+        <button class="btn ghost" data-open="signup">Start free trial</button>
+      </article>
+      <article class="plan featured">
+        <h3>Pro</h3>
+        <p class="price">$20 <small>for 30 days</small></p>
+        <ul><li>Every lead fully visible</li><li>All categories and filters</li><li>New authors added regularly</li></ul>
+        <button class="btn" data-open="signup" data-plan="paid">Get Pro</button>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer><p>© <span id="yr"></span> AuthorRadar. Built for people who help authors grow.</p></footer>
+
+<!-- Auth modal -->
+<dialog id="authModal">
+  <form id="authForm" method="dialog">
+    <button type="button" class="close" id="closeModal" aria-label="Close">×</button>
+    <h2 id="authTitle">Start your free trial</h2>
+    <label id="nameWrap">Full name<input name="name" autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Password<input name="password" type="password" minlength="8" required autocomplete="current-password"></label>
+    <p class="error" id="authError" role="alert"></p>
+    <button class="btn big" type="submit" id="authSubmit">Create account</button>
+    <p class="small"><a href="#" id="switchMode">Already have an account? Log in</a></p>
+  </form>
+</dialog>
+
+<!-- Dashboard -->
+<section id="dashboard" hidden>
+  <div class="dash-head">
+    <div>
+      <h2 id="welcome"></h2>
+      <p id="planInfo" class="small"></p>
+    </div>
+    <div class="dash-actions">
+      <button class="btn" id="upgradeBtn">Get Pro: $20 / 30 days</button>
+      <button class="btn ghost" id="logoutBtn">Log out</button>
+    </div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Author categories"></div>
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search author or book">
+    <select id="fPlatform"><option value="">All platforms</option></select>
+    <select id="fType"><option value="">All authors</option><option>New author</option><option>Established</option></select>
+  </div>
+  <div class="grid" id="leadGrid"></div>
+</section>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
